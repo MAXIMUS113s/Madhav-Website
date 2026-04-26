@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Projects — B. Madhav Varma</title>
+  <meta name="description" content="All projects built by B. Madhav Varma." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #000000; --bg2: #020815; --surface: #051124; --surface2: #0e1f3d;
+      --border: rgba(59,130,246,0.18); --border-h: rgba(59,130,246,0.4);
+      --accent: #3b82f6; --accent2: #60a5fa; --text: #ffffff; --muted: #94a3b8; --muted2: #475569;
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 3rem 6vw; font-size: 15px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    body::before { content: ''; position: fixed; inset: 0; background: radial-gradient(circle at 15% 20%, rgba(255,255,255,0.03), transparent 30%), radial-gradient(circle at 85% 70%, rgba(255,255,255,0.03), transparent 30%); pointer-events: none; z-index: -2; }
+    .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); position: relative; z-index: 1; }
+    .section-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem; }
+    h1 { font-family: 'Inter', sans-serif; font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 800; letter-spacing: -0.03em; color: var(--text); }
+    .btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.6rem 1.2rem; border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 0.875rem; font-weight: 600; text-decoration: none; border: 1px solid var(--border); color: var(--muted); background: rgba(255,255,255,0.04); transition: all 0.2s; }
+    .btn:hover { border-color: rgba(255,255,255,0.15); color: var(--text); background: rgba(255,255,255,0.08); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; position: relative; z-index: 1; }
+    .projects-scroll { max-height: calc(100vh - 200px); overflow-y: auto; padding-right: 0.3rem; scrollbar-width: thin; scrollbar-color: var(--surface2) transparent; }
+    .project-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s; display: flex; flex-direction: column; }
+    .project-card:hover { transform: translateY(-4px); border-color: var(--border-h); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+    .project-thumb { height: 140px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; border-bottom: 1px solid var(--border); }
+    .pt-1 { background: linear-gradient(135deg, #0f172a, #1e3a5f); }
+    .pt-2 { background: linear-gradient(135deg, #0f172a, #2d1b6e); }
+    .pt-3 { background: linear-gradient(135deg, #0f172a, #064e3b); }
+    .pt-4 { background: linear-gradient(135deg, #0f172a, #1e3a5f); }
+    .pt-5 { background: linear-gradient(135deg, #0f172a, #4c1d95); }
+    .pt-6 { background: linear-gradient(135deg, #0f172a, #7c2d12); }
+    .project-thumb { position: relative; overflow: hidden; }
+    .project-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: none; z-index: 1; }
+    .project-thumb img[src]:not([src=""]) { display: block; }
+    .project-body { padding: 1.4rem; flex: 1; display: flex; flex-direction: column; }
+    .project-num { font-size: 0.7rem; font-weight: 700; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .project-title { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: 0.45rem; }
+    .project-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.65; margin-bottom: 1.25rem; flex: 1; }
+    .project-footer { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; }
+    .project-link { font-size: 0.82rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+    .project-link:hover { color: #60a5fa; text-decoration: underline; }
+    .tag { font-size: 0.72rem; font-weight: 500; padding: 0.2rem 0.55rem; border-radius: 5px; background: rgba(59,130,246,0.08); color: #93c5fd; border: 1px solid rgba(59,130,246,0.15); margin-right: 0.3rem; display: inline-block; margin-bottom: 0.3rem; }
+    /* ─── CUSTOM CURSOR ─── */
+    @media (pointer: fine) {
+      body, a, button, .btn { cursor: none !important; }
+      #custom-cursor {
+        position: fixed;
+        top: 0; left: 0;
+        width: 24px; height: 24px;
+        border: 2px solid var(--accent);
+        border-radius: 50%;
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+        z-index: 999999;
+        transition: width 0.2s cubic-bezier(0.25, 1, 0.5, 1), height 0.2s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.2s ease, border-color 0.2s ease;
+      }
+      #custom-cursor.hover {
+        width: 48px; height: 48px;
+        background-color: rgba(59,130,246,0.1);
+        border-color: rgba(59,130,246,0.4);
+      }
+      #custom-cursor.click {
+        width: 14px; height: 14px;
+        background-color: var(--accent);
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particle-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: 0.6;"></canvas>
+  <div class="top-bar">
+    <div>
+      <div class="section-label">Projects</div>
+      <h1>All Projects</h1>
+    </div>
+    <a class="btn" href="index.html#projects">← Back to Home</a>
+  </div>
+
+  <div class="projects-scroll">
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-thumb pt-1">
+        <!-- Add your screenshot: src="assets/project1.png" -->
+        <img src="" alt="Revisex" />
+        🚀
+      </div>
+      <div class="project-body">
+        <div class="project-num">Project 01</div>
+        <div class="project-title">Revisex</div>
+        <p class="project-desc">A comprehensive exam preparation application engineered with Flutter, designed to help students optimize their last-minute revision sessions efficiently.</p>
+        <div class="project-footer">
+          <div><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Firebase</span></div>
+          <a href="https://www.linkedin.com/posts/madhavvarmab_getx-revisex-studyapp-ugcPost-7326608522354257920-OHAt?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFXCBVsB_GrOzOOitwsXa0GJSQxuHD_hp64" class="project-link" target="_blank" rel="noopener noreferrer">View LinkedIn →</a>
+        </div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-thumb pt-2">
+        <!-- Add your screenshot: src="assets/project2.png" -->
+        <img src="" alt="Skillup" />
+        🧠
+      </div>
+      <div class="project-body">
+        <div class="project-num">Project 02</div>
+        <div class="project-title">Skillup</div>
+        <p class="project-desc">An immersive learning platform built in Flutter, empowering students to interactively master engaging courses and effectively develop new skills.</p>
+        <div class="project-footer">
+          <div><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">UI/UX</span></div>
+          <a href="https://www.linkedin.com/posts/madhavvarmab_learntogether-skillup-techgrowth-activity-7302389753528647681-HHuo?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFXCBVsB_GrOzOOitwsXa0GJSQxuHD_hp64" class="project-link" target="_blank" rel="noopener noreferrer">View LinkedIn →</a>
+        </div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-thumb pt-3">
+        <!-- Add your screenshot: src="assets/project3.png" -->
+        <img src="" alt="Vaanaraksha" />
+        🌿
+      </div>
+      <div class="project-body">
+        <div class="project-num">Project 03</div>
+        <div class="project-title">Vaanaraksha</div>
+        <p class="project-desc">A specialized mobile application developed with Flutter to assist students in preparing for Indian Forest Service exams, featuring robust study materials and mock tests.</p>
+        <div class="project-footer">
+          <div><span class="tag">Flutter</span><span class="tag">Firebase</span><span class="tag">Education</span></div>
+          <a href="https://www.linkedin.com/" class="project-link" target="_blank" rel="noopener noreferrer">View LinkedIn →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  </div>
+  <script>
+    // Custom Cursor
+    if (window.matchMedia("(pointer: fine)").matches) {
+      const cursor = document.createElement('div');
+      cursor.id = 'custom-cursor';
+      document.body.appendChild(cursor);
+
+      document.addEventListener('mousemove', e => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+      });
+
+      document.addEventListener('mousedown', () => cursor.classList.add('click'));
+      document.addEventListener('mouseup', () => cursor.classList.remove('click'));
+
+      const interactables = document.querySelectorAll('a, button, .btn, .project-card');
+      interactables.forEach(el => {
+        el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+        el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+      });
+    }
+
+    // Moving Particles Logic
+    const pCanvas = document.getElementById('particle-canvas');
+    if (pCanvas) {
+      const ctx = pCanvas.getContext('2d');
+      let w = pCanvas.width = window.innerWidth;
+      let h = pCanvas.height = window.innerHeight;
+
+      window.addEventListener('resize', () => {
+        w = pCanvas.width = window.innerWidth;
+        h = pCanvas.height = window.innerHeight;
+      });
+
+      const particles = [];
+      const particleCount = Math.min(window.innerWidth / 15, 80);
+
+      for (let i = 0; i < particleCount; i++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.4,
+          vy: (Math.random() - 0.5) * 0.4,
+          size: Math.random() * 3.5 + 2
+        });
+      }
+
+      function animateParticles() {
+        requestAnimationFrame(animateParticles);
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = 'rgba(96, 165, 250, 0.4)';
+        
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        ctx.lineWidth = 0.5;
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+
+            if (dist < 100) {
+              ctx.strokeStyle = `rgba(96, 165, 250, ${0.15 - dist / 800})`;
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.stroke();
+            }
+          }
+        }
+      }
+      animateParticles();
+    }
+  </script>
+</body>
+</html>
